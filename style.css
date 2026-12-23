@@ -103,7 +103,7 @@ body{background:radial-gradient(ellipse at 50% 20%,#263566 0,#111a3d 48%,#0b1027
 
 .intro[hidden],.game-card[hidden]{display:none}
 .start-button,.calendar-button{display:flex;align-items:center;justify-content:space-between;gap:24px;border:0;background:#9e1d40;color:#fff4e8;font-size:14px;font-weight:800;letter-spacing:.08em;text-decoration:none;cursor:pointer}
-.start-button{min-width:220px;min-height:54px;margin:26px auto 0;padding:0 20px}
+.start-button{justify-content:center;min-width:220px;min-height:54px;margin:26px auto 0;padding:0 24px;border:1px solid #edbd6b;border-radius:6px;box-shadow:0 6px 20px #0004}
 .start-button:hover,.calendar-button:hover{background:#77132f}
 .intro .start-note{margin-top:12px;font-size:16px}
 .game-layout{grid-template-areas:"court controls" "court shot";grid-template-rows:1fr auto}
@@ -172,7 +172,7 @@ body{background:radial-gradient(ellipse at 50% 20%,#263566 0,#111a3d 48%,#0b1027
 @media(max-width:700px){
   .basketball{width:60px;height:125px}
   .shot-ball{top:-14px;width:28px;height:28px}
-  .hoop{top:16px}
+  .hoop{top:16px;width:40%;max-width:184px}
   .aim span{display:none}
   .shot-result{top:auto;bottom:0}
 }
