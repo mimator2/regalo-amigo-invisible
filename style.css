@@ -168,10 +168,10 @@ body{background:radial-gradient(ellipse at 50% 20%,#263566 0,#111a3d 48%,#0b1027
   .progress-label{margin-top:14px}
   .aim-instructions{margin:10px 0}
 }
-.shot-ball{position:absolute;z-index:2;left:50%;top:-18px;width:36px;height:36px;transform:translateX(-50%);border-radius:50%;background:#d7774c url("images/pelota.png") center / 104% 104% no-repeat;box-shadow:0 3px 6px #0006;pointer-events:none}
+.shot-ball{position:absolute;z-index:2;left:50%;top:-16px;width:32px;height:32px;transform:translateX(-50%);border-radius:50%;background:#d7774c url("images/pelota.png") center / 104% 104% no-repeat;box-shadow:0 3px 6px #0006;pointer-events:none}
 @media(max-width:700px){
   .basketball{width:60px;height:125px}
-  .shot-ball{top:-12px;width:24px;height:24px}
+  .shot-ball{top:-10px;width:20px;height:20px}
   .hoop{top:16px;width:40%;max-width:184px}
   .aim span{display:none}
   .shot-result{top:auto;bottom:0}
