@@ -168,20 +168,27 @@ body{background:radial-gradient(ellipse at 50% 20%,#263566 0,#111a3d 48%,#0b1027
   .progress-label{margin-top:14px}
   .aim-instructions{margin:10px 0}
 }
-.shot-ball{position:absolute;z-index:2;left:50%;top:-16px;width:32px;height:32px;transform:translateX(-50%);border-radius:50%;background:#d7774c url("images/pelota.png") center / 104% 104% no-repeat;box-shadow:0 3px 6px #0006;pointer-events:none}
-.shot-ball.scored{animation:ball-score 1s ease-in-out forwards}
-.shot-ball.missed{animation:ball-miss 1s ease-in-out forwards}
-.is-shooting .basketball>img{animation:player-shoot 1s ease-out}
+.shot-ball{position:absolute;z-index:2;left:50%;top:-20px;width:40px;height:40px;transform:translateX(-50%);border-radius:50%;background:#d7774c url("images/pelota.png") center / 104% 104% no-repeat;box-shadow:0 3px 6px #0006;pointer-events:none}
+.shot-ball.scored{animation:ball-score var(--shot-duration,1500ms) ease-in-out forwards}
+.shot-ball.missed{animation:ball-miss var(--shot-duration,1500ms) ease-in-out forwards}
+.is-shooting .basketball>img{animation:player-shoot var(--shot-duration,1500ms) ease-out}
+.is-shooting .shot-result{animation-duration:var(--shot-duration,1500ms)}
 @keyframes player-shoot{25%{transform:translateY(-4px)}70%{transform:translateY(0)}}
 @keyframes ball-score{
   0%{transform:translateX(-50%) scale(1)}
   45%{transform:translate(calc(-50% + var(--arc-x)),var(--arc-y)) scale(.8)}
-  70%{transform:translate(calc(-50% + var(--shot-x)),var(--shot-y)) scale(.7)}
+  70%{transform:translate(calc(-50% + var(--shot-x)),var(--shot-y)) scale(.85);opacity:1}
+  85%{opacity:1}
   100%{transform:translate(calc(-50% + var(--shot-x)),calc(var(--shot-y) + 35px)) scale(.7);opacity:0}
 }
 @keyframes ball-miss{
   0%{transform:translateX(-50%) scale(1)}
   45%{transform:translate(calc(-50% + var(--arc-x)),var(--arc-y)) scale(.8)}
-  70%{transform:translate(calc(-50% + var(--shot-x)),var(--shot-y)) scale(.7)}
+  70%{transform:translate(calc(-50% + var(--shot-x)),var(--shot-y)) scale(.85);opacity:1}
+  85%{opacity:1}
   100%{transform:translate(calc(-50% + var(--shot-x) + 30px),calc(var(--shot-y) + 70px)) scale(.7);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .shot-ball.scored,.shot-ball.missed{animation:none;transform:translate(calc(-50% + var(--shot-x)),var(--shot-y))}
+  .is-shooting .basketball>img{animation:none}
 }

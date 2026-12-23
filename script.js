@@ -21,6 +21,9 @@ const startButton = document.querySelector("#start");
 const intro = document.querySelector(".intro");
 const gameCard = document.querySelector(".game-card");
 const confetti = document.querySelector("#confetti");
+const SHOT_DURATION = 1500;
+
+court.style.setProperty("--shot-duration", `${SHOT_DURATION}ms`);
 
 startButton.addEventListener("click", () => {
   intro.hidden = true;
@@ -105,7 +108,8 @@ function shoot(fromDrag = false) {
   const madeBasket = isOnTarget();
   const ballRect = shotBall.getBoundingClientRect();
   const hoopRect = hoop.getBoundingClientRect();
-  const targetX = madeBasket ? hoopRect.left + hoopRect.width / 2 : ballRect.left + ballRect.width / 2;
+  const missDistance = hoopRect.width * 54 / 360 + 13 + (Math.abs(position - 50) - 11) / 39 * 22;
+  const targetX = hoopRect.left + hoopRect.width / 2 + (madeBasket ? 0 : Math.sign(position - 50) * missDistance);
   const targetY = hoopRect.top + hoopRect.height * 145 / 260;
   const shotX = targetX - (ballRect.left + ballRect.width / 2);
   const shotY = targetY - (ballRect.top + ballRect.height / 2);
@@ -138,7 +142,7 @@ function shoot(fromDrag = false) {
       setPosition(30);
       if (!fromDrag) shootButton.focus();
     }
-  }, 1000);
+  }, SHOT_DURATION);
 }
 
 ball.addEventListener("pointerdown", (event) => {
