@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="stands" x2="0" y2="1"><stop stop-color="#08102b"/><stop offset="1" stop-color="#243b6b"/></linearGradient>
+    <linearGradient id="wood" x2="0.1" y2="1"><stop stop-color="#b97b4b"/><stop offset="1" stop-color="#e4b575"/></linearGradient>
+    <pattern id="seats" width="28" height="22" patternUnits="userSpaceOnUse"><rect width="28" height="22" fill="#192b57"/><circle cx="7" cy="5" r="3" fill="#765166"/><circle cx="21" cy="5" r="3" fill="#b3887b"/><path d="M2 19v-5q5-7 10 0v5M16 19v-5q5-7 10 0v5" fill="#3c507c"/></pattern>
+    <pattern id="planks" width="75" height="24" patternUnits="userSpaceOnUse"><path d="M0 0H75M37 0V12M0 12H75M12 12V24" fill="none" stroke="#925631" stroke-opacity=".22"/></pattern>
+    <radialGradient id="light"><stop stop-color="#fff7c0" stop-opacity=".45"/><stop offset="1" stop-color="#fff7c0" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#stands)"/>
+  <path d="M0 28H800V270H0Z" fill="url(#seats)"/>
+  <path d="M0 65H800M0 145H800M0 225H800" stroke="#971f3e" stroke-width="9"/>
+  <path d="M0 75H800M0 155H800M0 235H800" stroke="#516089" stroke-width="3"/>
+  <path d="M0 240H800V283H0Z" fill="#122958" stroke="#e5b15d" stroke-width="3"/>
+  <path d="M0 248H800" stroke="#a62042" stroke-width="12"/>
+  <g fill="#fff3cd"><rect x="45" y="12" width="105" height="6" rx="3"/><rect x="231" y="12" width="105" height="6" rx="3"/><rect x="464" y="12" width="105" height="6" rx="3"/><rect x="650" y="12" width="105" height="6" rx="3"/></g>
+  <ellipse cx="400" cy="50" rx="380" ry="180" fill="url(#light)"/>
+  <path d="M130 280H670L800 520H0Z" fill="url(#wood)"/>
+  <path d="M130 280H670L800 520H0Z" fill="url(#planks)"/>
+  <g fill="none" stroke="#fff1d9" stroke-width="4" opacity=".8">
+    <path d="M130 280H670L800 520M0 520L130 280"/>
+    <path d="M235 280 180 385Q400 500 620 385L565 280"/>
+    <path d="M310 280 290 360H510L490 280"/>
+    <path d="M333 360Q400 400 467 360"/>
+    <path d="M0 499Q400 430 800 499"/>
+  </g>
+  <path d="M0 502Q400 434 800 502" fill="none" stroke="#ad2447" stroke-width="8" opacity=".75"/>
+</svg>

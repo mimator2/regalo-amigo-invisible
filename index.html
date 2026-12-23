@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10183b">
+  <title>Regalo Amigo Invisible</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Inicio"><span class="brand-ball">✳</span> NUESTRO PABELLÓN <span class="brand-divider"></span> <span class="brand-small">UN PEQUEÑO REGALO PARA TI</span></a>
+      <span class="top-note"><span class="live-dot"></span> SE ACERCA EL GRAN DÍA</span>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow"><span></span> UNA SORPRESA ESPECIAL PARA PELUCHÓN</div>
+      <h1>Hola, Peluchón.<br><em>Esto es para ti.</em></h1>
+      <p>Al final del partido te espera una sorpresa.<br class="desktop-only"> ¡A ver si metes más triples que el Barça!</p>
+      <div class="music">
+        <label for="music-player">MÚSICA DE FONDO</label>
+        <audio id="music-player" src="musica-recortada.ogg" controls autoplay loop preload="metadata"></audio>
+        <small id="music-status" role="status">La música comenzará automáticamente o al interactuar con la página.</small>
+      </div>
+    </section>
+
+    <section class="game-card" aria-label="Juego de baloncesto">
+      <div class="card-top">
+        <div class="game-label"><span class="tiny-ball">✳</span><div><strong>EL RETO DE LOS TRES TRIPLES</strong><small>ENCESTA 3 VECES PARA DESCUBRIR TU SORPRESA</small></div></div>
+        <div class="scoreboard" aria-label="Triples encestados"><span>TRIPLES</span><strong id="score">0 <i>/</i> 3</strong></div>
+      </div>
+
+      <div class="match-score" aria-label="Marcador simulado del reto, no es el resultado real del partido">
+        <div class="score-team"><img class="team-crest" src="images/escudo-barca.png" alt="Escudo del Barça"><div><small>LOCAL</small><strong>BARÇA</strong></div></div>
+        <div class="score-center"><span class="score-final">FINAL &nbsp; · &nbsp; 4.º CUARTO</span><span class="score-clock">00:00</span><strong><span id="barca-score">00</span> <i>:</i> 00</strong><small>PUNTOS DEL RETO · NO ES EL RESULTADO REAL</small></div>
+        <div class="score-team away"><div><small>VISITANTE</small><strong>TENERIFE</strong></div><img class="team-crest" src="images/escudo-tenerife.png" alt="Escudo del Tenerife"></div>
+      </div>
+      <div class="game-layout">
+        <div id="court" class="court" aria-label="Cancha de baloncesto">
+          <div class="court-glow"></div>
+          <div class="court-caption">PALAU BLAUGRANA &nbsp; / &nbsp; DESDE LA LÍNEA DE TRES <span>✦</span></div>
+          <svg id="hoop" class="hoop" viewBox="0 0 360 260" role="img" aria-label="Canasta">
+            <path d="M75 26H285Q293 26 293 34V140Q293 148 285 148H75Q67 148 67 140V34Q67 26 75 26Z" fill="#e9e9df" stroke="#f8f6e8" stroke-width="5"/>
+            <path d="M139 76H221V134H139Z" fill="none" stroke="#c45e44" stroke-width="5"/>
+            <path d="M131 145L145 215Q180 243 215 215L229 145M150 146L159 222M170 146L173 230M190 146L187 230M210 146L201 222M137 166H223M141 185H219M145 203H215" fill="none" stroke="#f5eee1" stroke-width="3" opacity=".8"/>
+            <ellipse cx="180" cy="145" rx="54" ry="12" fill="none" stroke="#e87349" stroke-width="9"/>
+            <ellipse cx="180" cy="145" rx="54" ry="12" fill="none" stroke="#ff9a6d" stroke-width="2"/>
+          </svg>
+          <svg class="shot-guide" aria-hidden="true"><line id="guide-line"/></svg>
+          <div id="aim" class="aim" aria-hidden="true"><span>APUNTA AQUÍ</span></div>
+          <div id="ball" class="basketball" role="button" tabindex="0" aria-label="Balón. Arrástralo hacia los lados y suéltalo para lanzar. Con el teclado, usa las flechas y pulsa espacio o intro." aria-describedby="instructions"><span></span></div>
+          <div id="shot-result" class="shot-result" aria-hidden="true"></div>
+          <div class="court-side court-side-left">NUESTRA CANCHA</div><div class="court-side court-side-right">HECHO CON CARIÑO</div>
+        </div>
+
+        <div class="controls">
+          <div class="round-label"><span class="round-number">01</span> EL RETO <span class="label-line"></span></div>
+          <h2>Desde<br><em>la línea de tres.</em></h2>
+          <p id="instructions"><strong>Arrastra el balón</strong> hacia los lados para alinear la mira con la canasta. Suéltalo para lanzar. ¡Cada acierto suma tres puntos!</p>
+          <div class="progress-label"><span>TUS TRIPLES</span><span id="progress-text">0 DE 3</span></div>
+          <div class="progress" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="attempts">LANZAMIENTOS <strong id="attempt-count">0</strong> <span>·</span> INTENTOS ILIMITADOS</div>
+          <div class="aim-instructions"><span>↔</span> ARRASTRA PARA APUNTAR</div>
+          <button id="shoot" class="shoot-button" type="button"><span>LANZAR TRIPLE</span><span class="button-arrow">↗</span></button>
+          <div id="feedback" class="feedback" role="status" aria-live="polite">También puedes usar las flechas y la barra espaciadora.</div>
+        </div>
+      </div>
+      <div class="card-bottom"><span>✦ &nbsp; UN PEQUEÑO JUEGO. UNA GRAN SORPRESA.</span><span>PARA PELUCHÓN</span></div>
+    </section>
+
+    <footer><span>HECHO CON MUCHO CARIÑO PARA TI.</span><span>LOS MEJORES RECUERDOS SE VIVEN JUNTOS <span class="heart">♥</span></span></footer>
+  </main>
+
+  <div id="reveal" class="reveal" hidden>
+    <div class="reveal-backdrop"></div>
+    <section class="reveal-card" role="dialog" aria-modal="true" aria-labelledby="reveal-title">
+      <div class="reveal-top"><span>✳ &nbsp; NUESTRO PABELLÓN</span><span>¡LO HAS CONSEGUIDO! &nbsp; ✦</span></div>
+      <div class="reveal-content">
+        <div class="eyebrow"><span></span> ¡TRES TRIPLES!</div>
+        <h2 id="reveal-title">¡Nos vamos<br>al <em>partido!</em></h2>
+        <p>¡Qué puntería, Peluchón! Ahora nos toca animar juntos. Este día es para nosotros. ♥</p>
+        <div class="ticket">
+          <div class="ticket-stub"><span>RECUERDO</span><strong>♥</strong><small>NO VÁLIDO<br>PARA ACCESO</small></div>
+          <div class="ticket-main">
+            <div class="ticket-top"><strong>BARCELONA <em>baloncesto</em></strong><span>PARTIDO<br>2026 / 27</span></div>
+            <div class="ticket-body">
+              <div class="ticket-league">BALONCESTO &nbsp; · &nbsp; LIGA ENDESA</div>
+              <div class="teams"><strong>BARÇA</strong><span>VS</span><strong>LA LAGUNA<br>TENERIFE</strong></div>
+              <div class="ticket-info"><div><small>FECHA Y HORA</small><strong>DOMINGO, 7 FEB 2027<br>17:00 H</strong></div><div><small>LUGAR</small><strong>PALAU BLAUGRANA<br>BARCELONA</strong></div></div>
+            </div>
+            <div class="ticket-foot">UN DÍA INOLVIDABLE JUNTOS <span>✳</span></div>
+          </div>
+        </div>
+        <a id="ticket-link" class="shoot-button ticket-link" hidden><span>ABRIR TUS ENTRADAS</span><span class="button-arrow">↗</span></a>
+        <button id="play-again" class="again" type="button">JUGAR OTRA VEZ <span>↻</span></button>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
