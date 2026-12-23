@@ -119,9 +119,9 @@ function shoot(fromDrag = false) {
   shotBall.style.setProperty("--arc-y", `${Math.min(shotY, 0) - 50}px`);
   shotBall.classList.add(madeBasket ? "scored" : "missed");
   court.classList.add("is-shooting");
-  shotResult.textContent = madeBasket ? "¡TRIPLE! +3" : "¡CASI!";
+  shotResult.textContent = madeBasket ? "¡TRIPLE! +3" : "¡QUÉ TORPE ERES!";
   shotResult.classList.toggle("made", madeBasket);
-  feedback.textContent = madeBasket ? "¡Triple! ¡Solo red!" : "¡Casi! Alinea la mira con el aro e inténtalo otra vez.";
+  feedback.textContent = madeBasket ? "¡Triple! ¡Solo red!" : "¡Qué torpe eres, Peluchón! 😂 Alinea la mira con el aro y prueba otra vez.";
 
   setTimeout(() => {
     shotBall.classList.remove("scored", "missed");
