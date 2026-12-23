@@ -1,6 +1,3 @@
-// Añade aquí la ruta o URL de las entradas reales, por ejemplo "entradas.pdf".
-const TICKET_URL = "";
-
 const scoreElement = document.querySelector("#score");
 const barcaScore = document.querySelector("#barca-score");
 const progressText = document.querySelector("#progress-text");
@@ -16,44 +13,33 @@ const shotResult = document.querySelector("#shot-result");
 const attemptCount = document.querySelector("#attempt-count");
 const reveal = document.querySelector("#reveal");
 const playAgain = document.querySelector("#play-again");
-const ticketLink = document.querySelector("#ticket-link");
 const musicPlayer = document.querySelector("#music-player");
 const musicStatus = document.querySelector("#music-status");
+const startButton = document.querySelector("#start");
+const intro = document.querySelector(".intro");
+const gameCard = document.querySelector(".game-card");
+const confetti = document.querySelector("#confetti");
 
-function stopMusicAutostart() {
-  document.removeEventListener("pointerdown", startMusicOnInteraction, true);
-  document.removeEventListener("keydown", startMusicOnInteraction, true);
-}
-
-function tryStartMusic() {
+startButton.addEventListener("click", () => {
+  intro.hidden = true;
+  gameCard.hidden = false;
+  updateGuide();
+  ball.focus({ preventScroll: true });
   musicPlayer.play().catch((error) => {
     if (error.name === "NotAllowedError") {
-      musicStatus.textContent = "Tu navegador bloquea la música automática. Pulsa reproducir.";
+      musicStatus.textContent = "Tu navegador bloquea la música. Pulsa reproducir.";
     } else {
       console.error("No se pudo reproducir la música:", error);
       musicStatus.textContent = "No se pudo reproducir la música. Comprueba el archivo y el navegador.";
     }
   });
-}
-
-function startMusicOnInteraction(event) {
-  if (event.target.closest("audio")) {
-    stopMusicAutostart();
-  } else if (musicPlayer.paused) {
-    tryStartMusic();
-  }
-}
-
-document.addEventListener("pointerdown", startMusicOnInteraction, true);
-document.addEventListener("keydown", startMusicOnInteraction, true);
+});
 musicPlayer.addEventListener("play", () => {
-  stopMusicAutostart();
   musicStatus.textContent = "Puedes pausar o ajustar la música cuando quieras.";
 });
 musicPlayer.addEventListener("error", () => {
   musicStatus.textContent = "No se pudo cargar la música. Comprueba que el archivo esté junto a la página.";
 });
-tryStartMusic();
 
 let score = 0;
 let attempts = 0;
@@ -63,11 +49,6 @@ let drag = null;
 
 function isOnTarget() {
   return position >= 39 && position <= 61;
-}
-
-if (TICKET_URL) {
-  ticketLink.href = TICKET_URL;
-  ticketLink.hidden = false;
 }
 
 function setPosition(value) {
@@ -101,8 +82,20 @@ function updateScore() {
   });
 }
 
+function celebrate() {
+  confetti.replaceChildren();
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (let i = 0; i < 32; i += 1) {
+    const piece = document.createElement("span");
+    piece.style.setProperty("--x", `${(i * 37) % 100}%`);
+    piece.style.setProperty("--delay", `${(i % 8) * 0.12}s`);
+    piece.style.setProperty("--rotation", `${i * 47}deg`);
+    confetti.append(piece);
+  }
+}
+
 function shoot(fromDrag = false) {
-  if (shooting || !reveal.hidden) return;
+  if (shooting || !reveal.hidden || gameCard.hidden) return;
   shooting = true;
   shootButton.disabled = true;
   attempts += 1;
@@ -131,6 +124,7 @@ function shoot(fromDrag = false) {
     shootButton.disabled = false;
     if (score === 3) {
       reveal.hidden = false;
+      celebrate();
       playAgain.focus();
     } else {
       setPosition(30);
@@ -163,7 +157,7 @@ ball.addEventListener("pointercancel", () => {
 
 shootButton.addEventListener("click", () => shoot());
 document.addEventListener("keydown", (event) => {
-  if (!reveal.hidden || shooting || event.target.closest("audio")) return;
+  if (gameCard.hidden || !reveal.hidden || shooting || event.target.closest("audio")) return;
   if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
     event.preventDefault();
     setPosition(position + (event.key === "ArrowRight" ? 4 : -4));
@@ -174,6 +168,7 @@ document.addEventListener("keydown", (event) => {
 });
 playAgain.addEventListener("click", () => {
   reveal.hidden = true;
+  confetti.replaceChildren();
   score = 0;
   attempts = 0;
   attemptCount.textContent = attempts;

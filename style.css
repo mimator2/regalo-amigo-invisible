@@ -100,3 +100,49 @@ body{background:radial-gradient(ellipse at 50% 20%,#263566 0,#111a3d 48%,#0b1027
 .music label{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:.14em}
 .music audio{width:min(100%,300px);height:40px}
 .music small{color:#b6b2b4;font-size:10px}
+
+.intro[hidden],.game-card[hidden]{display:none}
+.start-button,.calendar-button{display:flex;align-items:center;justify-content:space-between;gap:24px;border:0;background:#9e1d40;color:#fff4e8;font-size:14px;font-weight:800;letter-spacing:.08em;text-decoration:none;cursor:pointer}
+.start-button{min-width:220px;min-height:54px;margin:26px auto 0;padding:0 20px}
+.start-button:hover,.calendar-button:hover{background:#77132f}
+.intro .start-note{margin-top:12px;font-size:16px}
+.game-layout{grid-template-areas:"court controls" "court shot";grid-template-rows:1fr auto}
+.court{grid-area:court}.controls{grid-area:controls;padding-bottom:8px}.shot-controls{grid-area:shot;background:#f2eee3;padding:0 44px 20px}
+.music{margin:0;padding:18px;border-top:1px solid #ffffff20}
+.calendar-button{min-height:50px;margin-top:18px;padding:0 16px}
+.confetti{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.confetti span{position:absolute;top:-20px;left:var(--x);width:9px;height:15px;background:#edbd6b;animation:confetti-fall 3.2s ease-in var(--delay) both}
+.confetti span:nth-child(3n){background:#c7415d}.confetti span:nth-child(3n+1){background:#407bd0}
+@keyframes confetti-fall{to{transform:translateY(110vh) rotate(calc(var(--rotation) + 540deg))}}
+.brand,.brand-small,.top-note,.eyebrow,.game-label strong,.game-label small,.scoreboard>span,.card-bottom,footer,.court-caption,.court-side,.round-label,.progress-label,.aim-instructions,.attempts,.feedback,.music label,.music small,.score-team small,.score-team strong,.score-center .score-final,.score-center small,.reveal-top,.ticket-top,.ticket-top strong,.ticket-top em,.ticket-league,.ticket-info small,.ticket-info strong,.ticket-foot,.ticket-stub>span,.ticket-stub small,.again,.aim span,.shoot-button{font-size:12px}
+.intro p,.controls>p,.reveal-content>p:not(.ticket-note){font-size:16px}
+.ticket-top>span{font-size:12px}
+.controls>p{line-height:1.5}.feedback{line-height:1.4}.ticket-info strong{line-height:1.4}
+@media(max-width:700px){
+  .page{padding:0 12px}
+  .topbar{height:48px}
+  .intro{padding:45px 4px 30px}
+  .intro h1{font-size:clamp(42px,11vw,56px)}
+  .game-card .card-top{height:auto;min-height:55px;padding:8px 12px}
+  .game-label{gap:8px}.game-label small{max-width:220px}
+  .match-score{padding:8px 6px;grid-template-columns:minmax(64px,1fr) minmax(0,1.8fr) minmax(77px,1fr)}
+  .score-center{min-width:0}.score-center strong{font-size:27px}
+  .score-team strong{font-size:12px}
+  .game-layout{grid-template-columns:1fr;grid-template-areas:"court" "shot" "controls";grid-template-rows:auto}
+  .court{min-height:270px;height:270px}
+  .court-caption{top:12px;left:12px;right:12px;line-height:1.2}
+  .hoop{top:30px}
+  .court-side{bottom:8px}
+  .shot-controls{padding:10px 16px 0}
+  .feedback{min-height:0;margin:8px 0 0}
+  .controls{padding:16px}
+  .controls h2{font-size:36px;margin:12px 0}
+  .progress-label{margin-top:16px}
+  .aim-instructions{margin:12px 0 0}
+  .card-bottom{height:auto;min-height:40px;padding:10px 16px}
+  .ticket-stub{width:50px}.ticket-stub small{overflow-wrap:anywhere}
+  .reveal-content{padding:24px 18px}
+  .reveal-top{gap:10px;line-height:1.4}
+  .ticket-info{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}}

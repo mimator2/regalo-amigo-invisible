@@ -19,14 +19,11 @@
       <div class="eyebrow"><span></span> UNA SORPRESA ESPECIAL PARA PELUCHÓN</div>
       <h1>Hola, Peluchón.<br><em>Esto es para ti.</em></h1>
       <p>Al final del partido te espera una sorpresa.<br class="desktop-only"> ¡A ver si metes más triples que el Barça!</p>
-      <div class="music">
-        <label for="music-player">MÚSICA DE FONDO</label>
-        <audio id="music-player" src="musica-recortada.ogg" controls autoplay loop preload="metadata"></audio>
-        <small id="music-status" role="status">La música comenzará automáticamente o al interactuar con la página.</small>
-      </div>
+      <button id="start" class="start-button" type="button">EMPEZAR <span aria-hidden="true">↗</span></button>
+      <p class="start-note">Pulsa para empezar el juego y la música.</p>
     </section>
 
-    <section class="game-card" aria-label="Juego de baloncesto">
+    <section class="game-card" aria-label="Juego de baloncesto" hidden>
       <div class="card-top">
         <div class="game-label"><span class="tiny-ball">✳</span><div><strong>EL RETO DE LOS TRES TRIPLES</strong><small>ENCESTA 3 VECES PARA DESCUBRIR TU SORPRESA</small></div></div>
         <div class="scoreboard" aria-label="Triples encestados"><span>TRIPLES</span><strong id="score">0 <i>/</i> 3</strong></div>
@@ -55,6 +52,11 @@
           <div class="court-side court-side-left">NUESTRA CANCHA</div><div class="court-side court-side-right">HECHO CON CARIÑO</div>
         </div>
 
+        <div class="shot-controls">
+          <button id="shoot" class="shoot-button" type="button"><span>LANZAR TRIPLE</span><span class="button-arrow">↗</span></button>
+          <div id="feedback" class="feedback" role="status" aria-live="polite">También puedes usar las flechas y la barra espaciadora.</div>
+        </div>
+
         <div class="controls">
           <div class="round-label"><span class="round-number">01</span> EL RETO <span class="label-line"></span></div>
           <h2>Desde<br><em>la línea de tres.</em></h2>
@@ -63,11 +65,17 @@
           <div class="progress" aria-hidden="true"><span></span><span></span><span></span></div>
           <div class="attempts">LANZAMIENTOS <strong id="attempt-count">0</strong> <span>·</span> INTENTOS ILIMITADOS</div>
           <div class="aim-instructions"><span>↔</span> ARRASTRA PARA APUNTAR</div>
-          <button id="shoot" class="shoot-button" type="button"><span>LANZAR TRIPLE</span><span class="button-arrow">↗</span></button>
-          <div id="feedback" class="feedback" role="status" aria-live="polite">También puedes usar las flechas y la barra espaciadora.</div>
         </div>
       </div>
       <div class="card-bottom"><span>✦ &nbsp; UN PEQUEÑO JUEGO. UNA GRAN SORPRESA.</span><span>PARA PELUCHÓN</span></div>
+      <div class="music">
+        <label for="music-player">MÚSICA DE FONDO</label>
+        <audio id="music-player" controls loop preload="none">
+          <source src="musica-recortada.mp3" type="audio/mpeg">
+          <source src="musica-recortada.ogg" type="audio/ogg">
+        </audio>
+        <small id="music-status" role="status">Puedes pausar o ajustar la música cuando quieras.</small>
+      </div>
     </section>
 
     <footer><span>HECHO CON MUCHO CARIÑO PARA TI.</span><span>LOS MEJORES RECUERDOS SE VIVEN JUNTOS <span class="heart">♥</span></span></footer>
@@ -75,6 +83,7 @@
 
   <div id="reveal" class="reveal" hidden>
     <div class="reveal-backdrop"></div>
+    <div id="confetti" class="confetti" aria-hidden="true"></div>
     <section class="reveal-card" role="dialog" aria-modal="true" aria-labelledby="reveal-title">
       <div class="reveal-top"><span>✳ &nbsp; NUESTRO PABELLÓN</span><span>¡LO HAS CONSEGUIDO! &nbsp; ✦</span></div>
       <div class="reveal-content">
@@ -93,7 +102,7 @@
             <div class="ticket-foot">UN DÍA INOLVIDABLE JUNTOS <span>✳</span></div>
           </div>
         </div>
-        <a id="ticket-link" class="shoot-button ticket-link" hidden><span>ABRIR TUS ENTRADAS</span><span class="button-arrow">↗</span></a>
+        <a class="calendar-button" href="partido.ics" download>AÑADIR AL CALENDARIO <span aria-hidden="true">↗</span></a>
         <button id="play-again" class="again" type="button">JUGAR OTRA VEZ <span>↻</span></button>
       </div>
     </section>
