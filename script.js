@@ -7,6 +7,7 @@ const feedback = document.querySelector("#feedback");
 const court = document.querySelector("#court");
 const hoop = document.querySelector("#hoop");
 const ball = document.querySelector("#ball");
+const shotBall = document.querySelector("#shot-ball");
 const aim = document.querySelector("#aim");
 const guideLine = document.querySelector("#guide-line");
 const shotResult = document.querySelector("#shot-result");
@@ -62,7 +63,7 @@ function setPosition(value) {
 function updateGuide() {
   const courtRect = court.getBoundingClientRect();
   const hoopRect = hoop.getBoundingClientRect();
-  const ballRect = ball.getBoundingClientRect();
+  const ballRect = shotBall.getBoundingClientRect();
   const targetY = hoopRect.top - courtRect.top + hoopRect.height * 145 / 260;
   const targetX = courtRect.width * position / 100;
   aim.style.top = `${targetY}px`;
@@ -102,20 +103,24 @@ function shoot(fromDrag = false) {
   attempts += 1;
   attemptCount.textContent = attempts;
   const madeBasket = isOnTarget();
-  const ballRect = ball.getBoundingClientRect();
+  const ballRect = shotBall.getBoundingClientRect();
   const hoopRect = hoop.getBoundingClientRect();
   const targetX = madeBasket ? hoopRect.left + hoopRect.width / 2 : ballRect.left + ballRect.width / 2;
   const targetY = hoopRect.top + hoopRect.height * 145 / 260;
-  ball.style.setProperty("--shot-x", `${targetX - (ballRect.left + ballRect.width / 2)}px`);
-  ball.style.setProperty("--shot-y", `${targetY - (ballRect.top + ballRect.height / 2)}px`);
-  ball.classList.add(madeBasket ? "scored" : "missed");
+  const shotX = targetX - (ballRect.left + ballRect.width / 2);
+  const shotY = targetY - (ballRect.top + ballRect.height / 2);
+  shotBall.style.setProperty("--shot-x", `${shotX}px`);
+  shotBall.style.setProperty("--shot-y", `${shotY}px`);
+  shotBall.style.setProperty("--arc-x", `${shotX / 2}px`);
+  shotBall.style.setProperty("--arc-y", `${Math.min(shotY, 0) - 50}px`);
+  shotBall.classList.add(madeBasket ? "scored" : "missed");
   court.classList.add("is-shooting");
   shotResult.textContent = madeBasket ? "¡TRIPLE! +3" : "¡CASI!";
   shotResult.classList.toggle("made", madeBasket);
   feedback.textContent = madeBasket ? "¡Triple! ¡Solo red!" : "¡Casi! Alinea la mira con el aro e inténtalo otra vez.";
 
   setTimeout(() => {
-    ball.classList.remove("scored", "missed");
+    shotBall.classList.remove("scored", "missed");
     court.classList.remove("is-shooting");
     if (madeBasket) {
       score += 1;
