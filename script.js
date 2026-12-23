@@ -12,6 +12,7 @@ const guideLine = document.querySelector("#guide-line");
 const shotResult = document.querySelector("#shot-result");
 const attemptCount = document.querySelector("#attempt-count");
 const reveal = document.querySelector("#reveal");
+const revealCard = document.querySelector(".reveal-card");
 const playAgain = document.querySelector("#play-again");
 const musicPlayer = document.querySelector("#music-player");
 const musicStatus = document.querySelector("#music-status");
@@ -124,8 +125,10 @@ function shoot(fromDrag = false) {
     shootButton.disabled = false;
     if (score === 3) {
       reveal.hidden = false;
+      reveal.scrollTop = 0;
+      revealCard.scrollTop = 0;
       celebrate();
-      playAgain.focus();
+      playAgain.focus({ preventScroll: true });
     } else {
       setPosition(30);
       if (!fromDrag) shootButton.focus();

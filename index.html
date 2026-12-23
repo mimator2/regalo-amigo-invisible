@@ -31,7 +31,7 @@
 
       <div class="match-score" aria-label="Marcador simulado del reto, no es el resultado real del partido">
         <div class="score-team"><img class="team-crest" src="images/escudo-barca.png" alt="Escudo del Barça"><div><small>LOCAL</small><strong>BARÇA</strong></div></div>
-        <div class="score-center"><span class="score-final">FINAL &nbsp; · &nbsp; 4.º CUARTO</span><span class="score-clock">00:00</span><strong><span id="barca-score">00</span> <i>:</i> 00</strong><small>PUNTOS DEL RETO · NO ES EL RESULTADO REAL</small></div>
+        <div class="score-center"><span class="score-final">ÚLTIMO CUARTO</span><strong><span id="barca-score">00</span> <i>:</i> 08</strong><small>PUNTOS DEL RETO · NO ES EL RESULTADO REAL</small></div>
         <div class="score-team away"><div><small>VISITANTE</small><strong>TENERIFE</strong></div><img class="team-crest" src="images/escudo-tenerife.png" alt="Escudo del Tenerife"></div>
       </div>
       <div class="game-layout">
@@ -47,7 +47,7 @@
           </svg>
           <svg class="shot-guide" aria-hidden="true"><line id="guide-line"/></svg>
           <div id="aim" class="aim" aria-hidden="true"><span>APUNTA AQUÍ</span></div>
-          <div id="ball" class="basketball" role="button" tabindex="0" aria-label="Balón. Arrástralo hacia los lados y suéltalo para lanzar. Con el teclado, usa las flechas y pulsa espacio o intro." aria-describedby="instructions"><span></span></div>
+          <div id="ball" class="basketball" role="button" tabindex="0" aria-label="Peluchón. Arrástralo hacia los lados y suéltalo para lanzar. Con el teclado, usa las flechas y pulsa espacio o intro." aria-describedby="instructions"><img src="images/peluchon.png" alt=""></div>
           <div id="shot-result" class="shot-result" aria-hidden="true"></div>
           <div class="court-side court-side-left">NUESTRA CANCHA</div><div class="court-side court-side-right">HECHO CON CARIÑO</div>
         </div>
@@ -60,7 +60,7 @@
         <div class="controls">
           <div class="round-label"><span class="round-number">01</span> EL RETO <span class="label-line"></span></div>
           <h2>Desde<br><em>la línea de tres.</em></h2>
-          <p id="instructions"><strong>Arrastra el balón</strong> hacia los lados para alinear la mira con la canasta. Suéltalo para lanzar. ¡Cada acierto suma tres puntos!</p>
+          <p id="instructions"><strong>Arrastra a Peluchón</strong> hacia los lados para alinear la mira con la canasta. Suéltalo para lanzar. ¡Cada acierto suma tres puntos!</p>
           <div class="progress-label"><span>TUS TRIPLES</span><span id="progress-text">0 DE 3</span></div>
           <div class="progress" aria-hidden="true"><span></span><span></span><span></span></div>
           <div class="attempts">LANZAMIENTOS <strong id="attempt-count">0</strong> <span>·</span> INTENTOS ILIMITADOS</div>
@@ -91,7 +91,7 @@
         <h2 id="reveal-title">¡Nos vamos<br>al <em>partido!</em></h2>
         <p>¡Qué puntería, Peluchón! Ahora nos toca animar juntos. Este día es para nosotros. ♥</p>
         <div class="ticket">
-          <div class="ticket-stub"><span>RECUERDO</span><strong>♥</strong><small>NO VÁLIDO<br>PARA ACCESO</small></div>
+          <div class="ticket-stub"><span>RECUERDO</span><strong>♥</strong><small>NO VÁLIDO<br>PARA<br>ACCESO</small></div>
           <div class="ticket-main">
             <div class="ticket-top"><strong>BARCELONA <em>baloncesto</em></strong><span>PARTIDO<br>2026 / 27</span></div>
             <div class="ticket-body">
@@ -102,7 +102,7 @@
             <div class="ticket-foot">UN DÍA INOLVIDABLE JUNTOS <span>✳</span></div>
           </div>
         </div>
-        <a class="calendar-button" href="partido.ics" download>AÑADIR AL CALENDARIO <span aria-hidden="true">↗</span></a>
+        <a class="calendar-button" href="partido.ics">AÑADIR AL CALENDARIO <span aria-hidden="true">↗</span></a>
         <button id="play-again" class="again" type="button">JUGAR OTRA VEZ <span>↻</span></button>
       </div>
     </section>
